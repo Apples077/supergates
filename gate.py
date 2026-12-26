@@ -8,6 +8,9 @@ with open("rules.json") as file:
     RULES = json.load(file)
 
 def decide(tool, args):
+    rule = RULES.get(tool, "block")
+    if rule == "block":
+        return "block"
     if tool == "read_file":
         allowed = os.path.realpath("notes")
         path = os.path.realpath(args.get("path", ""))
@@ -17,17 +20,13 @@ def decide(tool, args):
         to = args.get("to", "")
         if to.endswith("@mycompany.com") and to.count("@") == 1:
             return "allow"
-    return RULES.get(tool, "block")
+    return rule
+
 
 def log(tool, args, decision):
-    entry = {
-        "time": datetime.now().isoformat(timespec="seconds"),
-        "tool": tool,
-        "args": args,
-        "decision": decision,
-    }
-    with open("log.jsonl", "a") as file:
-        file.write(json.dumps(entry) + "\n")
+    timestamp = datetime.now().isoformat()
+    print(f"{timestamp} | {tool} | {json.dumps(args)} | {decision}")
+
 
 def ask_human(tool, args):
     print()
