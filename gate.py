@@ -28,4 +28,21 @@ def log(tool, args, decision):
     with open("log.jsonl", "a") as file:
         file.write(json.dumps(entry) + "\n")
 
+def ask_human(tool, args):
+    print()
+    print("APPROVAL NEEDED")
+    print("Tool:", tool)
+    print("Details:", args)
+    answer = input("Allow this? Type yes or no: ")
+    return answer.strip().lower() == "yes"
 
+
+def handle(tool, args):
+    decision = decide(tool, args)
+    if decision == "ask_human":
+        if ask_human(tool, args):
+            decision = "approved"
+        else:
+            decision = "denied"
+    log(tool, args, decision)
+    return decision in ("allow", "approved")
