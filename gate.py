@@ -1,9 +1,7 @@
-RULES = {
-    "read_file": "allow",
-    "send_email": "ask_human",
-    "delete_database": "block",
-}
+import json
 
+with open("rules.json") as file:
+    RULES = json.load(file)
 
 def decide(tool):
     return   RULES.get(tool,"block")

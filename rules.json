@@ -1,0 +1,5 @@
+{
+    "read_file": "allow",
+    "send_email": "ask_human",
+    "delete_database": "block"
+}
