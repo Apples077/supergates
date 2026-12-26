@@ -51,4 +51,7 @@ def handle(tool, args):
 def call_tool(tool, args):
     if not handle(tool, args):
         return "STOPPED by supergates"
-    return TOOLS[tool](**args)
+    try:
+        return TOOLS[tool](**args)
+    except Exception as error:
+        return "ERROR: " + str(error)
