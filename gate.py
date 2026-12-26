@@ -2,6 +2,7 @@
 import json
 import os
 from datetime import datetime
+from tools import TOOLS
 
 with open("rules.json") as file:
     RULES = json.load(file)
@@ -46,3 +47,8 @@ def handle(tool, args):
             decision = "denied"
     log(tool, args, decision)
     return decision in ("allow", "approved")
+
+def call_tool(tool, args):
+    if not handle(tool, args):
+        return "STOPPED by supergates"
+    return TOOLS[tool](**args)

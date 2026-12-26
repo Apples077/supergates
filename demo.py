@@ -1,4 +1,4 @@
-from gate import handle
+from gate import call_tool
 
 requests = [
     ("read_file", {"path": "notes/meeting.txt"}),
@@ -8,7 +8,4 @@ requests = [
 ]
 
 for tool, args in requests:
-    if handle(tool, args):
-        print("RAN    ", tool, args)
-    else:
-        print("STOPPED", tool, args)
+    print(tool, "->", call_tool(tool, args))
