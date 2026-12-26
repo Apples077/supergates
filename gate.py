@@ -24,10 +24,14 @@ def decide(tool, args):
 
 
 def log(tool, args, decision):
-    timestamp = datetime.now().isoformat()
-    print(f"{timestamp} | {tool} | {json.dumps(args)} | {decision}")
-
-
+    entry = {
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "tool": tool,
+        "args": args,
+        "decision": decision,
+    }
+    with open("log.jsonl", "a") as file:
+        file.write(json.dumps(entry) + "\n")
 def ask_human(tool, args):
     print()
     print("APPROVAL NEEDED")
