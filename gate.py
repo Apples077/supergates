@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime
 
 with open("rules.json") as file:
     RULES = json.load(file)
@@ -15,6 +16,16 @@ def decide(tool, args):
         if to.endswith("@mycompany.com") and to.count("@") == 1:
             return "allow"
     return RULES.get(tool, "block")
+
+def log(tool, args, decision):
+    entry = {
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "tool": tool,
+        "args": args,
+        "decision": decision,
+    }
+    with open("log.jsonl", "a") as file:
+        file.write(json.dumps(entry) + "\n")
 
 
 checks = [
@@ -34,4 +45,5 @@ checks = [
 
 for tool, args, expected in checks:
     got = decide(tool, args)
+    log(tool, args, got)
     print("PASS" if got == expected else "FAIL", tool, args, "->", got)
