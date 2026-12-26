@@ -10,6 +10,10 @@ def decide(tool, args):
         path = os.path.realpath(args.get("path", ""))
         if not path.startswith(allowed + os.sep):
             return "block"
+    if tool == "send_email":
+        to = args.get("to", "")
+        if to.endswith("@mycompany.com") and to.count("@") == 1:
+            return "allow"
     return RULES.get(tool, "block")
 
 
@@ -19,6 +23,11 @@ checks = [
     ("read_file", {"path": "notes/../secrets.txt"}, "block"),
     ("read_file", {"path": "/etc/passwd"}, "block"),
     ("send_email", {}, "ask_human"),
+    ("send_email", {"to": "boss@mycompany.com"}, "allow"),
+    ("send_email", {"to": "attacker@evil.com"}, "ask_human"),
+    ("send_email", {"to": "boss@mycompany.com.evil.com"}, "ask_human"),
+    ("send_email", {"to": "attacker@notmycompany.com"}, "ask_human"),
+    ("send_email", {"to": "attacker@evil.com, boss@mycompany.com"}, "ask_human"),
     ("delete_database", {}, "block"),
     ("hack_server", {}, "block"),
 ]
