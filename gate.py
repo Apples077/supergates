@@ -1,19 +1,28 @@
 import json
+import os
 
 with open("rules.json") as file:
     RULES = json.load(file)
 
-def decide(tool):
-    return   RULES.get(tool,"block")
+def decide(tool, args):
+    if tool == "read_file":
+        allowed = os.path.realpath("notes")
+        path = os.path.realpath(args.get("path", ""))
+        if not path.startswith(allowed + os.sep):
+            return "block"
+    return RULES.get(tool, "block")
 
 
 checks = [
-    ("read_file", "allow"),
-    ("send_email", "ask_human"),
-    ("delete_database", "block"),
-    ("hack_server", "block"),
+    ("read_file", {"path": "notes/meeting.txt"}, "allow"),
+    ("read_file", {"path": "secrets.txt"}, "block"),
+    ("read_file", {"path": "notes/../secrets.txt"}, "block"),
+    ("read_file", {"path": "/etc/passwd"}, "block"),
+    ("send_email", {}, "ask_human"),
+    ("delete_database", {}, "block"),
+    ("hack_server", {}, "block"),
 ]
 
-for tool, expected in checks:
-    got = decide(tool)
-    print("PASS" if got == expected else "FAIL", tool, "->", got)
+for tool, args, expected in checks:
+    got = decide(tool, args)
+    print("PASS" if got == expected else "FAIL", tool, args, "->", got)
