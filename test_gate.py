@@ -18,3 +18,12 @@ for tool, args, expected in checks:
     got = decide(tool, args)
    
     print("PASS" if got == expected else "FAIL", tool, args, "->", got)
+
+import os
+from gate import log
+
+open("log.jsonl", "a").close()
+before = os.path.getsize("log.jsonl")
+log("log_test", {}, "block")
+after = os.path.getsize("log.jsonl")
+print("PASS" if after > before else "FAIL", "log is saved to the file")
