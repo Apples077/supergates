@@ -1,3 +1,20 @@
+# superGates
+
+**A firewall between AI agents and their tools.**
+
+superGates is a dedicated layer that sits between an AI agent and the outside
+world, enforcing rules regardless of what the model "wants" to do.
+
+Before an agent can complete a task, superGates:
+
+1. **Intercepts** the request
+2. **Checks** the tool and its details, such as the file path or email address
+3. **Applies policy:** allow, block, or ask a human to confirm
+4. **Logs** the decision
+
+> **Status:** early prototype, and open to everyone. Try it, break it, and help
+> make it strong enough to protect real systems. It isn't ready for that yet.
+
 ## Get your AI agent tested for free
 
 I'm looking for atleast 3 people building AI agents in Python.
